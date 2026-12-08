@@ -1,0 +1,42 @@
+/* Alle Farben und Maße an einer Stelle. Übernommen von der SATE App (docs/style.css, :root):
+   schwarzer Grund, eine Akzentfarbe (helles Blau) nur für Antippbares, Auswahl und Diagrammlinien;
+   Zustände Grün = gut, Orange = Hinweis, Rot = Fehler/Löschen. Kontraste nach WCAG AA
+   (Grau #98989F auf #1C1C1E 5,9:1, Blau #5EB5FF auf #1C1C1E 7,7:1). */
+:root {
+  --grund: #000000;
+  --karte: #1C1C1E;
+  --karte-druck: #262628;
+  --feld: #2C2C2E;
+  --feld-aktiv: #3A3A3C;
+  --text: #ffffff;
+  --leise: #98989F;
+  --hell: #F2F2F7;          /* gewähltes Segment, gewählter Chip */
+  --linie: rgba(255, 255, 255, 0.13);
+  --akzent: #5EB5FF;
+  --akzent-weich: rgba(94, 181, 255, 0.16);
+  --warn: #FFB340;
+  --warn-weich: rgba(255, 179, 64, 0.16);
+  --rot: #FF8F85;
+  --rot-weich: rgba(255, 92, 80, 0.15);
+  --gruen: #6CD38A;
+  --gruen-weich: rgba(108, 211, 138, 0.16);
+  --balken: #7A7A80;
+  --radius: 20px;
+  --radius-klein: 12px;
+  /* Glas: durchscheinend mit Unschärfe dahinter (die Unschärfe steht bei den Elementen, Safari nimmt sie nicht aus Variablen) */
+  --glas: rgba(34, 34, 37, 0.78);
+  --glas-kante: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* Bewegung: Loslassen federt leicht über, Blätter laufen weich aus */
+  --feder: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --sanft: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Untere Leiste: Höhe der Kapsel, Abstand über der Home-Leiste, zusammen ihr Platzbedarf */
+  --leiste-h: 62px;
+  --unten: max(calc(env(safe-area-inset-bottom) - 14px), 10px);
+  --leiste: calc(var(--leiste-h) + var(--unten));
+  /* Seitenränder: mindestens 16 px plus Safe Area, auf breiten Bildschirmen höchstens 520 px Inhalt */
+  --rand-l: max(calc(16px + env(safe-area-inset-left)), calc(50vw - 260px));
+  --rand-r: max(calc(16px + env(safe-area-inset-right)), calc(50vw - 260px));
+  --schrift: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --marke: "Courier New", Courier, monospace;
+  color-scheme: dark;
+}

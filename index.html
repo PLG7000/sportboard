@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <!-- Nur eigene Dateien ausführen und Daten nur an Google Apps Script senden:
+       schützt den im Browser gespeicherten Zugangscode. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Sportboard</title>
+  <!-- Immer dunkel wie die SATE App -->
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <!-- iPhone: Teilen → Zum Home-Bildschirm. Statusleiste deckend schwarz (black-translucent lässt unter iOS 26 unten einen Streifen frei). -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sportboard">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Relative Pfade wegen der Projektseite auf GitHub Pages -->
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Kopf: Marke links, kleiner Titel der Ansicht in der Mitte (sobald die große Überschrift weggescrollt ist), rechts Neu laden -->
+  <header class="kopf" id="kopf">
+    <p class="marke"><strong>Sport</strong>board</p>
+    <p id="kopf-titel" class="kopf-titel" aria-hidden="true"></p>
+    <div class="kopf-knoepfe">
+      <button id="neu-laden" type="button" class="rund" aria-label="Neu laden"></button>
+    </div>
+  </header>
+
+  <div id="app" class="app" hidden>
+    <div class="app-kopf">
+      <p id="offline" class="banner" role="status" hidden></p>
+    </div>
+    <!-- Fünf Ansichten nebeneinander: waagerecht scrollen mit Einrasten, jede scrollt senkrecht für sich -->
+    <div id="ansichten" class="ansichten">
+      <section id="ansicht-start" class="ansicht" role="tabpanel" aria-labelledby="reiter-start"></section>
+      <section id="ansicht-plan" class="ansicht" role="tabpanel" aria-labelledby="reiter-plan"></section>
+      <section id="ansicht-training" class="ansicht" role="tabpanel" aria-labelledby="reiter-training"></section>
+      <section id="ansicht-fortschritt" class="ansicht" role="tabpanel" aria-labelledby="reiter-fortschritt"></section>
+      <section id="ansicht-verlauf" class="ansicht" role="tabpanel" aria-labelledby="reiter-verlauf"></section>
+    </div>
+  </div>
+
+  <!-- Untere Leiste: schwebende Glas-Kapsel, helle Pille hinter dem gewählten Reiter, Training als Plus-Kreis (main.js) -->
+  <nav id="leiste" class="leiste" role="tablist" aria-label="Ansichten" hidden></nav>
+
+  <div class="gate" id="gate" hidden></div>
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+  <!-- Blatt von unten und Rückfrage (ui/sheet.js) -->
+  <dialog id="blatt" class="blatt" aria-labelledby="blatt-titel">
+    <div class="blatt-kopf">
+      <h2 id="blatt-titel" class="blatt-titel" tabindex="-1"></h2>
+      <button id="blatt-zu" type="button" class="rund" aria-label="Schließen"></button>
+    </div>
+    <div id="blatt-inhalt" class="blatt-inhalt"></div>
+  </dialog>
+  <dialog id="dialog" class="dialog"></dialog>
+  <noscript>Diese App benötigt JavaScript.</noscript>
+</body>
+</html>
