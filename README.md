@@ -29,7 +29,7 @@ js/model.js                        Abfragen auf dem Datenstand (Plan, letzte Ein
 js/ui/                             Ansichten und Bausteine
 apps-script/Code.gs                Backend
 apps-script/tests/                 Tests (jsc) und lokale Vorschau
-tools/make_icons.py                erzeugt die (vorläufigen) Icons
+icons/icon-1024.png                Vorlage des App-Icons; tools/make_icons.py erzeugt daraus alle Größen
 ```
 
 ## Rechenregeln
